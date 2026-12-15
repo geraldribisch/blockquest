@@ -17,6 +17,18 @@ Checkliste aller Anforderungs-IDs laut docs/PFLICHTENHEFT.md, nach Etappen.
 - [x] N7 Unit-Tests + E2E im Pixel-7-Format
 - [x] Figur-Grafik (16×16)
 
+## Plan Etappe 2–4 (Sitzung 2)
+
+Architektur (Details in docs/ENTSCHEIDUNGEN.md, ab Nr. 16):
+- `src/config/` JSON: `items.json` (Blöcke, Härte, Werkzeugart), `terrain.json` (Gelände → Wahrscheinlichkeiten, seltene Funde), `recipes.json`.
+- `src/game/` reine Funktionen: `grid.ts` (30-m-Zellen, 3-m-Bauraster, 480-m-Gebiete), `terrain.ts` (Overpass-JSON → kompakte Geodaten, Gelände bestimmen, Straßenabstand), `spawn.ts` (Würfeln aus Zelle + Datum, R3, R6, R7), `mining.ts` (Tipps je Härte/Werkzeug), `speed.ts` (R8), `inventory.ts` (I1–I3), `crafting.ts` (C1–C4), `building.ts` (B1–B4), `overpassPolicy.ts` (N6).
+- `src/map/overpass.ts` + `src/storage/areaStore.ts`: Abfrage je Gebiet, 7 Tage Zwischenspeicher in IndexedDB, 30-s-Takt, 429-Pause, Ersatz-Server.
+- `src/assets/blocks.ts`: alle Block-, Item- und Werkzeug-Grafiken als 16×16-Farbtabellen, Risse für das Minispiel.
+- UI: Schnellleiste (2 Reihen, weil 9 × 56 px nicht in 412 px passen), Rucksack, Abbau-Minispiel, Rezeptbuch, Bau-Modus (Karte zoomt auf 3-m-Raster), Kiste, „Meine Bauwerke“, Klänge (Web Audio), Vorlesen (Web Speech).
+- Tests: Overpass-Beispieldatei `tests/fixtures/augarten.json` (selbst erstellt), Unit-Tests je Logikmodul, E2E je Anforderung, Screenshots aller Bildschirme.
+
+Reihenfolge: Etappe 2 → 3 → 4, nach jeder Gruppe build/test/e2e, commit, push.
+
 ## Etappe 2 – Rohstoffe
 - [ ] R1 Rohstoffe abhängig vom Gelände
 - [ ] R2 Raster ca. 30 m, Würfeln aus Zelle und Datum
