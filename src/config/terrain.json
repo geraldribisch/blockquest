@@ -1,0 +1,24 @@
+{
+  "_comment": "R1: terrain -> resource probabilities in percent (Pflichtenheft, section 'Rohstoffe und Rezepte'). Edit freely; each table should add up to 100.",
+  "terrain": {
+    "park":         { "name": "Park, Wiese, Garten",          "resources": { "dirt": 45, "grass": 25, "leaves": 15, "log": 15 } },
+    "wood":         { "name": "Wald, Baumgruppe, Einzelbaum", "resources": { "log": 55, "leaves": 25, "sapling": 10, "apple": 10 } },
+    "building":     { "name": "Gebäudekante bis 15 m",        "resources": { "stone": 50, "cobblestone": 35, "coal": 10, "iron": 5 } },
+    "footway":      { "name": "Gehweg, Fußgängerzone, Platz", "resources": { "gravel": 40, "cobblestone": 40, "stone": 20 } },
+    "water":        { "name": "Ufer bis 20 m",                "resources": { "sand": 50, "clay": 30, "gravel": 20 } },
+    "playground":   { "name": "Spielplatz",                   "resources": { "sand": 70, "log": 30 } },
+    "farm":         { "name": "Weingarten, Acker",            "resources": { "wheat": 50, "dirt": 30, "pumpkin": 20 } },
+    "construction": { "name": "Baustelle",                    "resources": { "gravel": 50, "iron": 30, "stone": 20 } },
+    "other":        { "name": "Alles andere",                 "resources": { "dirt": 50, "stone": 50 } }
+  },
+  "_rare": "R7: about 3 % rare finds everywhere; diamond only 0.5 %.",
+  "rare": { "diamond": 0.5, "iron": 1.25, "coal": 1.25 },
+  "distances": {
+    "_comment": "Metres. buildingEdge/waterEdge: Pflichtenheft. treeRadius/footwayRadius: own choice (ENTSCHEIDUNGEN.md).",
+    "buildingEdge": 15,
+    "waterEdge": 20,
+    "treeRadius": 8,
+    "footwayRadius": 4,
+    "roadClearance": 8
+  }
+}

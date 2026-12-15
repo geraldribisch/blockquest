@@ -1,0 +1,25 @@
+{
+  "_comment": "Crafting recipes (Pflichtenheft 'Rezepte Version 1'). needs: workbench/furnace must be in the backpack or within 35 m on the map.",
+  "recipes": [
+    { "id": "planks",          "result": "planks",          "count": 4, "ingredients": { "log": 1 } },
+    { "id": "stick",           "result": "stick",           "count": 4, "ingredients": { "planks": 2 } },
+    { "id": "workbench",       "result": "workbench",       "count": 1, "ingredients": { "planks": 4 } },
+    { "id": "wood_pickaxe",    "result": "wood_pickaxe",    "count": 1, "ingredients": { "planks": 3, "stick": 2 }, "needs": "workbench" },
+    { "id": "wood_axe",        "result": "wood_axe",        "count": 1, "ingredients": { "planks": 3, "stick": 2 }, "needs": "workbench" },
+    { "id": "wood_shovel",     "result": "wood_shovel",     "count": 1, "ingredients": { "planks": 1, "stick": 2 }, "needs": "workbench" },
+    { "id": "stone_pickaxe",   "result": "stone_pickaxe",   "count": 1, "ingredients": { "cobblestone": 3, "stick": 2 }, "needs": "workbench" },
+    { "id": "stone_axe",       "result": "stone_axe",       "count": 1, "ingredients": { "cobblestone": 3, "stick": 2 }, "needs": "workbench" },
+    { "id": "stone_shovel",    "result": "stone_shovel",    "count": 1, "ingredients": { "cobblestone": 1, "stick": 2 }, "needs": "workbench" },
+    { "id": "furnace",         "result": "furnace",         "count": 1, "ingredients": { "cobblestone": 8 }, "needs": "workbench" },
+    { "id": "torch",           "result": "torch",           "count": 4, "ingredients": { "coal": 1, "stick": 1 } },
+    { "id": "glass",           "result": "glass",           "count": 1, "ingredients": { "sand": 1, "coal": 1 }, "needs": "furnace" },
+    { "id": "brick",           "result": "brick",           "count": 1, "ingredients": { "clay": 1, "coal": 1 }, "needs": "furnace" },
+    { "id": "stonebrick",      "result": "stonebrick",      "count": 1, "ingredients": { "stone": 4 }, "needs": "workbench" },
+    { "id": "iron_ingot",      "result": "iron_ingot",      "count": 1, "ingredients": { "iron": 1, "coal": 1 }, "needs": "furnace" },
+    { "id": "iron_pickaxe",    "result": "iron_pickaxe",    "count": 1, "ingredients": { "iron_ingot": 3, "stick": 2 }, "needs": "workbench" },
+    { "id": "diamond_pickaxe", "result": "diamond_pickaxe", "count": 1, "ingredients": { "diamond": 3, "stick": 2 }, "needs": "workbench" },
+    { "id": "door",            "result": "door",            "count": 1, "ingredients": { "planks": 6 }, "needs": "workbench" },
+    { "id": "chest",           "result": "chest",           "count": 1, "ingredients": { "planks": 8 }, "needs": "workbench" },
+    { "id": "bread",           "result": "bread",           "count": 1, "ingredients": { "wheat": 3 } }
+  ]
+}
