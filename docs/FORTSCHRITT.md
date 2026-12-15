@@ -55,23 +55,25 @@ Reihenfolge: Etappe 2 → 3 → 4, nach jeder Gruppe build/test/e2e, commit, pus
 - [x] B4 Liste „Meine Bauwerke“
 - [x] Kiste
 
-## Etappe 4 – Feinschliff
-- [ ] U1 Symbole statt Text
-- [ ] U2 Große Bedienflächen
-- [ ] U3 Kein Scheitern
-- [ ] E3 Ton und Vorlesen
-- [ ] E4 Spielstand sichern (Export/Import/Zurücksetzen)
-- [ ] N1 Startzeit
-- [ ] N2 Akku
-- [ ] N3 Datenverbrauch
-- [ ] N4 Offline
-- [ ] Klänge
-- [ ] Vorlesen
-- [ ] Eltern-Anleitung im README
-- [ ] Fehler aus den Notizen des Vaters
+## Etappe 4 – Feinschliff (abgeschlossen)
+- [x] U1 Symbole statt Text
+- [x] U2 Große Bedienflächen
+- [x] U3 Kein Scheitern
+- [x] E3 Ton und Vorlesen
+- [x] E4 Spielstand sichern (Export/Import/Zurücksetzen)
+- [x] N1 Startzeit
+- [x] N2 Akku
+- [x] N3 Datenverbrauch
+- [x] N4 Offline
+- [x] Klänge
+- [x] Vorlesen
+- [x] Eltern-Anleitung im README
+- [x] Fehler aus den Notizen des Vaters (keine Notizen erhalten; eigene Screenshot-Funde behoben, Entscheidung 49)
 
 ## Notizen
 
 - Etappe 1: 44 Unit-Tests (Vitest) und 15 E2E-Tests (Playwright, Pixel 7) grün.
   Entscheidungen siehe docs/ENTSCHEIDUNGEN.md.
-- Offen für Etappe 2: Wie wirkt die Tempo-Sperre (R8) im Testmodus? (Steuerkreuz ist schneller als 10 km/h.)
+- R8 im Testmodus: entschieden (Entscheidung 23).
+- N2 (15 % Akku in 30 min) ist nur am echten Handy messbar: Anleitung im README.
+- Etappe 2–4: 158 Unit-Tests und 53 E2E-Tests (Pixel 7) grün, Build ok (JS ~75 KB gzip, Precache 283 KiB). 18 Handy-Screenshots aller Bildschirme geprüft (`tests/e2e/screenshots.spec.ts`).
