@@ -39,3 +39,18 @@ Entscheidungen bei Unklarheiten im Pflichtenheft (laut CLAUDE.md: einfachste Lö
 | 26 | Voller Rucksack (I3) | Abbauen startet gar nicht erst; der Block bleibt liegen, „Rucksack voll“ wird gezeigt und vorgelesen. | „Neue Funde werden nicht verloren“. |
 | 27 | Overpass (N6) | Server overpass-api.de, Ersatz overpass.private.coffee. Höchstens 1 Abfrage je 30 s (auch über Neustarts, gespeichert in localStorage); bei 429 60 s Pause und Serverwechsel, bei anderen Fehlern 30 s und Serverwechsel. Benötigte Nachbargebiete (max. 2 × 2) werden in einer Abfrage geholt. Ergebnis wird je Gebiet kompakt in IndexedDB gespeichert, 7 Tage frisch; ältere Daten werden weiter benutzt, bis neue da sind (N4). | Pflichtenheft; beim Start sonst 30 s halbleere Karte. |
 | 28 | Große Flächen | Ways und Relationen werden mit voller Geometrie geladen. Sehr große Relationen (z. B. Wienerwald) können eine Abfrage größer machen. | Nur so ist „liegt im Park“ zuverlässig prüfbar. |
+
+## Etappe 3
+
+| # | Thema | Entscheidung | Begründung |
+| --- | --- | --- | --- |
+| 29 | Rezeptbuch (C1, C2) | Jedes freigeschaltete Rezept ist eine Zeile: Ergebnis = Zutaten (+ Werkbank/Ofen). Fehlendes ist rot. Der grüne Hammer rechts stellt mit einem Tipp her; Antippen der Zeile liest vor, was fehlt. | Alles auf einen Blick, kein Zwischenschritt. |
+| 30 | Ergebnis-Mengen | Wie im Pflichtenheft: z. B. Steinziegel 4 Stein → 1, Glas 1 → 1. | Pflichtenheft nennt keine anderen Mengen. |
+| 31 | Werkzeuge (C3) | Werkzeuge wirken automatisch, sobald sie im Rucksack oder in der Schnellleiste sind. Haltbarkeit 60 Abbauten, Balken im Feld; bei 0 ist das Werkzeug verbraucht (Hinweis). | Pflichtenheft; Kind muss nichts auswählen. |
+| 32 | Freischalten (C4) | Ein Rezept erscheint, sobald eine Zutat erstmals im Rucksack war (gefunden, hergestellt, aus Kiste oder zurückgenommen). Neues Rezept → gelbes Zeichen am Buch-Knopf. | Pflichtenheft. |
+| 33 | Bau-Modus (B1) | Hammer-Knopf schaltet den Bau-Modus: Karte zoomt auf Stufe 21 (3-m-Zelle ≈ 60 px), Raster wird eingeblendet, Karte lässt sich nur im 35-m-Umkreis verschieben und springt nicht zurück. Tippen baut den gewählten Block der Schnellleiste; gleiche Zelle = stapeln (max. 64). Nicht auf Fahrbahnen (wie R3). | Auf Straßenebene ist eine 3-m-Zelle nur 7 px groß – zu klein für Kinderfinger (U2). Kacheln werden nur vergrößert, keine Zusatzdaten. |
+| 34 | Darstellung (B2) | Von oben in echter Größe auf der Karte, gestapelte Blöcke etwas angehoben mit Schatten, Höhenzahl ab 20 px Blockgröße (im Bau-Modus). | Pflichtenheft; auf Straßenebene wäre die Zahl unlesbar. |
+| 35 | Zurücknehmen (B3) | Langes Drücken (0,6 s) nimmt den obersten Block zurück, nur in 35 m Reichweite und nur wenn er in den Rucksack passt. Auf Straßenebene wird der nächste eigene Stapel im Umkreis von 20 px gewählt. | Nichts geht verloren (U3). |
+| 36 | Bauwerke (B4) | Ein Bauwerk = zusammenhängende Stapel (auch diagonal). Ort = Name des Parks oder der nächsten Straße aus den OSM-Daten beim Bauen, sonst Koordinaten; Datum = erster Block. Antippen zeigt es mit gelbem Ring auf der Karte; Zielscheiben-Knopf führt zurück zur Figur. | Kein Netzdienst für Adressen nötig. |
+| 37 | Kiste | Kiste wird wie ein Block gebaut, muss oben auf dem Stapel bleiben. Antippen öffnet sie (27 Felder); Antippen eines Stapels verschiebt ihn zwischen Kiste und Rucksack. Abbauen einer vollen Kiste legt den Inhalt zuerst in den Rucksack; passt er nicht, bleibt die Kiste stehen. Werkbank/Ofen auf der Karte antippen öffnet das Rezeptbuch. | Nichts geht verloren. |
+| 38 | Spielstand (N5) | Format-Version 2: Inventar, ausgewählte Feldnummer, Funde, erschöpfte Zellen, gebaute Stapel, Kisten. Version-1-Spielstände werden ergänzt, nichts geht verloren. | Pflichtenheft N5. |

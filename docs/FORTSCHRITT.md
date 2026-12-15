@@ -44,16 +44,16 @@ Reihenfolge: Etappe 2 → 3 → 4, nach jeder Gruppe build/test/e2e, commit, pus
 - [x] N6 Fairer Umgang mit Overpass
 - [x] Block-Grafiken
 
-## Etappe 3 – Crafting und Bauen
-- [ ] C1 Rezeptbuch mit Bildern
-- [ ] C2 Herstellen mit einem Tipp
-- [ ] C3 Werkzeuge wirken sich aus
-- [ ] C4 Rezepte werden freigeschaltet
-- [ ] B1 Blöcke platzieren (35 m, Raster 3 m)
-- [ ] B2 Bauwerke bleiben am realen Ort
-- [ ] B3 Eigene Blöcke abbauen (lange drücken)
-- [ ] B4 Liste „Meine Bauwerke“
-- [ ] Kiste
+## Etappe 3 – Crafting und Bauen (abgeschlossen)
+- [x] C1 Rezeptbuch mit Bildern
+- [x] C2 Herstellen mit einem Tipp
+- [x] C3 Werkzeuge wirken sich aus
+- [x] C4 Rezepte werden freigeschaltet
+- [x] B1 Blöcke platzieren (35 m, Raster 3 m)
+- [x] B2 Bauwerke bleiben am realen Ort
+- [x] B3 Eigene Blöcke abbauen (lange drücken)
+- [x] B4 Liste „Meine Bauwerke“
+- [x] Kiste
 
 ## Etappe 4 – Feinschliff
 - [ ] U1 Symbole statt Text
