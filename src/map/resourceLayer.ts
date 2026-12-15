@@ -6,6 +6,8 @@ import type { Resource } from '../game/spawn';
 
 /** Size of a resource block on the map (px). */
 const SIZE = 44;
+/** U2: the tap area is bigger than the picture (at least 56 px). */
+const HIT = 56;
 
 /** R1/R4: resource blocks as tappable markers on the map. */
 export class ResourceLayer {
@@ -38,8 +40,8 @@ export class ResourceLayer {
       icon: L.divIcon({
         className: `resource-marker${r.rare ? ' rare' : ''}`,
         html: `<div class="resource-shadow"></div><img class="resource-sprite pixelated" alt="" src="${spriteUrl(BLOCKS[r.item])}" width="${SIZE}" height="${SIZE}">${sparkle}`,
-        iconSize: [SIZE, SIZE],
-        iconAnchor: [SIZE / 2, SIZE / 2],
+        iconSize: [HIT, HIT],
+        iconAnchor: [HIT / 2, HIT / 2],
       }),
       keyboard: false,
       bubblingMouseEvents: false,

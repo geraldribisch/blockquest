@@ -267,13 +267,13 @@ html, body {
 /* ---------- Resource blocks on the map (R1, R4, R7) ---------- */
 .resource-marker { background: none; border: none; cursor: pointer; }
 .resource-sprite {
-  position: absolute; inset: 0; width: 44px; height: 44px;
+  position: absolute; left: 6px; top: 6px; width: 44px; height: 44px;
   outline: 3px solid rgba(30, 30, 30, 0.85);
   box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.35);
 }
 .resource-shadow { display: none; }
 .resource-marker.rare .resource-sprite { outline-color: #ffd83d; }
-.rare-sparkle { position: absolute; width: 24px; height: 24px; right: -12px; top: -12px; animation: twinkle 1.2s steps(2) infinite; }
+.rare-sparkle { position: absolute; width: 24px; height: 24px; right: -6px; top: -6px; animation: twinkle 1.2s steps(2) infinite; }
 @keyframes twinkle { 50% { transform: scale(0.7) rotate(20deg); } }
 .wobble .resource-sprite { animation: wobble 0.5s; }
 @keyframes wobble { 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }

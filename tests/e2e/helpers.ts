@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type BrowserContext, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
@@ -70,7 +70,7 @@ export interface NetLog {
  * (or from `overpass` if given, e.g. to simulate HTTP 429), every other external request is blocked.
  */
 export async function isolateNetwork(
-  page: Page,
+  page: Page | BrowserContext,
   overpass: (n: number) => { status: number; body?: string } = () => ({ status: 200, body: FIXTURE }),
 ): Promise<NetLog> {
   const log: NetLog = { blocked: [], overpass: [] };
@@ -199,10 +199,14 @@ export async function mine(page: Page): Promise<void> {
 /** Records spoken texts (speech synthesis is replaced by a recorder). */
 export async function recordSpeech(page: Page): Promise<void> {
   await page.addInitScript(() => {
-    const w = window as unknown as { __spoken: string[] };
+    const w = window as unknown as { __spoken: string[]; __langs: string[] };
     w.__spoken = [];
+    w.__langs = [];
     const fake = {
-      speak: (u: SpeechSynthesisUtterance) => w.__spoken.push(u.text),
+      speak: (u: SpeechSynthesisUtterance) => {
+        w.__spoken.push(u.text);
+        w.__langs.push(u.lang);
+      },
       cancel: () => undefined,
       getVoices: () => [],
     };
