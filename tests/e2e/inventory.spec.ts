@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { AUGARTEN, isolateNetwork, readSave, seedSave } from './helpers';
+import { AUGARTEN, isolateNetwork, openSettings, readSave, seedSave } from './helpers';
 
 const pos = { lat: AUGARTEN.latitude, lng: AUGARTEN.longitude };
 
@@ -84,5 +84,39 @@ test.describe('N6 OpenStreetMap-Daten', () => {
     await page.getByRole('button', { name: 'Spielen' }).click();
     await page.waitForTimeout(2500);
     expect(log.overpass).toHaveLength(1);
+  });
+  test('Server liefert Fehlerseite (HTTP 200, HTML): Ersatz-Rohstoffe, Ursache im Elternbereich', async ({ page }) => {
+    const log = await isolateNetwork(page, () => ({ status: 200, body: '<html><body>Error: runtime error</body></html>' }));
+    await page.goto('./');
+    await page.getByRole('button', { name: 'Spielen' }).click();
+    await expect.poll(() => log.overpass.length).toBe(1);
+    // the game stays playable with standard resources
+    await expect(page.locator('.resource-marker').first()).toBeVisible();
+    await expect(page.getByTestId('area-status')).toContainText('Ohne Kartendaten');
+    await openSettings(page);
+    await expect(page.getByTestId('map-info')).toContainText('Server-Fehler (keine Kartendaten)');
+    await expect(page.getByTestId('map-info')).toContainText('overpass-api.de');
+    await expect(page.getByTestId('map-info')).toContainText('Ersatz-Rohstoffe aktiv');
+    // nothing broken was cached: the area is asked for again later
+    const stored = await page.evaluate(
+      () =>
+        new Promise<number>((resolve) => {
+          const req = indexedDB.open('blockquest');
+          req.onsuccess = () => {
+            const c = req.result.transaction('areas').objectStore('areas').count();
+            c.onsuccess = () => resolve(c.result);
+          };
+        }),
+    );
+    expect(stored).toBe(0);
+  });
+
+  test('ohne Netz und ohne gespeicherte Gegend: Ersatz-Rohstoffe, Hinweis „Kein Netz“', async ({ page, context }) => {
+    await isolateNetwork(page);
+    await page.goto('./');
+    await context.setOffline(true);
+    await page.getByRole('button', { name: 'Spielen' }).click();
+    await expect(page.locator('.resource-marker').first()).toBeVisible();
+    await expect(page.getByTestId('area-status')).toContainText('Kein Netz');
   });
 });

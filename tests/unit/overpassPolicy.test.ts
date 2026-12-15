@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildQuery, CACHE_MS, canQuery, classifyStatus, finishQuery, initialPolicy, isFresh, MIN_INTERVAL_MS,
-  OVERPASS_SERVERS, PAUSE_429_MS, startQuery,
+  OVERPASS_SERVERS, PAUSE_429_MS, readResponse, startQuery,
 } from '../../src/game/overpassPolicy';
 
 describe('N6 fair use of Overpass', () => {
@@ -49,5 +49,30 @@ describe('N6 fair use of Overpass', () => {
     expect(q).toMatch(/^\[out:json\]\[timeout:25\]\[bbox:48\.2196\d*,16\.3694\d*,48\.2243\d*,16\.3765\d*\];/);
     for (const k of ['highway', 'building', 'leisure', 'landuse', 'natural', 'waterway', 'place=square', 'out geom'])
       expect(q).toContain(k);
+  });
+});
+
+describe('readResponse: only complete answers are used and cached', () => {
+  it('accepts JSON with elements', () => {
+    const r = readResponse(200, '{"elements":[{"type":"node","id":1}]}');
+    expect(r.outcome).toBe('ok');
+    expect(r.data).toEqual({ elements: [{ type: 'node', id: 1 }] });
+  });
+  it('HTML error page with HTTP 200 is an error', () => {
+    const r = readResponse(200, '<html><body>Error: runtime error: open64: 2 No such file</body></html>');
+    expect(r).toEqual({ outcome: 'error', reason: 'Server-Fehler (keine Kartendaten)' });
+  });
+  it('runtime error remark (timeout, memory) is an error', () => {
+    expect(readResponse(200, '{"elements":[],"remark":"runtime error: Query timed out in \\"query\\" at line 3 after 26 seconds."}'))
+      .toEqual({ outcome: 'error', reason: 'Server-Zeitlimit' });
+    expect(readResponse(200, '{"elements":[],"remark":"runtime error: Query run out of memory using about 2048 MB of RAM."}').outcome)
+      .toBe('error');
+  });
+  it('JSON without elements is an error', () => {
+    expect(readResponse(200, '{}').outcome).toBe('error');
+  });
+  it('HTTP errors keep their kind', () => {
+    expect(readResponse(429, '')).toEqual({ outcome: 'rate-limited', reason: 'Server überlastet (HTTP 429)' });
+    expect(readResponse(504, '')).toEqual({ outcome: 'error', reason: 'Server-Fehler (HTTP 504)' });
   });
 });

@@ -41,7 +41,7 @@ describe('R2 grid and date', () => {
     expect(dayKey(new Date(2026, 11, 16, 0, 1).getTime())).toBe('2026-12-16');
   });
 
-  it('nothing appears before the area is loaded, except in fallback (test) mode', () => {
+  it('nothing appears before the area is loaded, except in fallback mode (map data failed)', () => {
     const c = resourceCellOf({ lat: 48.2262, lng: 16.3755 });
     expect(rollResource(c, DAY, null)).toBeNull();
     expect(rollResource(c, DAY, null, true)?.terrain).toBe('other');

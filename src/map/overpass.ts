@@ -1,15 +1,22 @@
 import { areaBounds, areasBounds, cellKey, groupAreas, type Cell } from '../game/grid';
 import {
-  buildQuery, canQuery, classifyStatus, finishQuery, initialPolicy, isFresh, OVERPASS_SERVERS, QUERY_MARGIN_M,
-  startQuery, type PolicyState, type QueryOutcome,
+  buildQuery, canQuery, finishQuery, initialPolicy, isFresh, OVERPASS_SERVERS, QUERY_MARGIN_M,
+  readResponse, startQuery, type PolicyState, type QueryOutcome,
 } from '../game/overpassPolicy';
 import { clipGeo, parseOverpass, type GeoData } from '../game/terrain';
 import { loadArea, storeArea } from '../storage/areaStore';
 
 const POLICY_KEY = 'blockquest.overpassPolicy';
-const FETCH_TIMEOUT_MS = 30_000;
+/** Generous: a big answer over a weak 4G connection can take a while. */
+const FETCH_TIMEOUT_MS = 60_000;
 
 export type AreaStatus = 'ready' | 'loading' | 'failed';
+
+/** What happened with the map data, for the parents' area. */
+export interface LoaderReport {
+  lastOkAt: number | null;
+  lastProblem: { at: number; host: string; reason: string } | null;
+}
 
 /**
  * N6: loads OpenStreetMap data per area (about 480 × 480 m) from Overpass.
@@ -25,6 +32,9 @@ export class AreaLoader {
   private busy = false;
   private timer: number | null = null;
   private policy: PolicyState;
+  /** After a failure only the most important area is asked for (smaller answer). */
+  private shrink = false;
+  readonly report: LoaderReport = { lastOkAt: null, lastProblem: null };
 
   constructor(private onLoaded: (areaKey: string) => void) {
     this.policy = this.readPolicy();
@@ -100,7 +110,7 @@ export class AreaLoader {
     };
     this.queue = this.queue.filter(stale);
     if (!this.queue.length) return;
-    const group = groupAreas(this.queue[0], this.queue.slice(1));
+    const group = this.shrink ? [this.queue[0]] : groupAreas(this.queue[0], this.queue.slice(1));
     const keys = new Set(group.map(cellKey));
     this.queue = this.queue.filter((q) => !keys.has(cellKey(q)));
     void this.fetchAreas(group);
@@ -112,18 +122,20 @@ export class AreaLoader {
     this.setPolicy(startQuery(this.policy, Date.now()));
     const server = OVERPASS_SERVERS[this.policy.server];
     let outcome: QueryOutcome = 'error';
+    let reason = '';
+    const ctrl = new AbortController();
+    const t = window.setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
     try {
-      const ctrl = new AbortController();
-      const t = window.setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
       const res = await fetch(server, {
         method: 'POST',
         body: new URLSearchParams({ data: buildQuery(areasBounds(group)) }),
         signal: ctrl.signal,
       });
-      clearTimeout(t);
-      outcome = classifyStatus(res.status);
+      const answer = readResponse(res.status, await res.text());
+      outcome = answer.outcome;
+      reason = answer.reason;
       if (outcome === 'ok') {
-        const all = parseOverpass(await res.json());
+        const all = parseOverpass(answer.data);
         const fetchedAt = Date.now();
         for (const area of group) {
           const key = cellKey(area);
@@ -137,8 +149,15 @@ export class AreaLoader {
     } catch (err) {
       console.warn('Overpass query failed', err);
       outcome = 'error';
+      reason = ctrl.signal.aborted ? 'Zeitüberschreitung (60 s)' : navigator.onLine ? 'Keine Verbindung zum Server' : 'Kein Netz';
+    } finally {
+      clearTimeout(t);
     }
-    this.setPolicy(finishQuery(this.policy, Date.now(), outcome));
+    const now = Date.now();
+    this.setPolicy(finishQuery(this.policy, now, outcome));
+    this.shrink = outcome !== 'ok';
+    if (outcome === 'ok') this.report.lastOkAt = now;
+    else this.report.lastProblem = { at: now, host: new URL(server).hostname, reason };
     if (outcome !== 'ok') {
       for (const area of group) {
         if (!this.mem.has(cellKey(area))) this.markFailed(cellKey(area));

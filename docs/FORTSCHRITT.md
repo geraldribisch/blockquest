@@ -70,10 +70,14 @@ Reihenfolge: Etappe 2 → 3 → 4, nach jeder Gruppe build/test/e2e, commit, pus
 - [x] Eltern-Anleitung im README
 - [x] Fehler aus den Notizen des Vaters (keine Notizen erhalten; eigene Screenshot-Funde behoben, Entscheidung 49)
 
+## Fehler aus dem Feldtest des Vaters
+- [x] Unterwegs mit 4G keine Blöcke, „Kein Netz“ (Figur und GPS ok) → Entscheidung 50: Ersatz-Rohstoffe, Fehlerseiten erkannt, 60 s Wartezeit, Fehleranzeige im Elternbereich
+- [ ] Nachtest unterwegs: Elternbereich-Zeile „Kartendaten“ ablesen und melden
+
 ## Notizen
 
 - Etappe 1: 44 Unit-Tests (Vitest) und 15 E2E-Tests (Playwright, Pixel 7) grün.
   Entscheidungen siehe docs/ENTSCHEIDUNGEN.md.
 - R8 im Testmodus: entschieden (Entscheidung 23).
 - N2 (15 % Akku in 30 min) ist nur am echten Handy messbar: Anleitung im README.
-- Etappe 2–4: 158 Unit-Tests und 53 E2E-Tests (Pixel 7) grün, Build ok (JS ~75 KB gzip, Precache 283 KiB). 18 Handy-Screenshots aller Bildschirme geprüft (`tests/e2e/screenshots.spec.ts`).
+- Etappe 2–4 + Feldtest-Fix: 163 Unit-Tests und 55 E2E-Tests (Pixel 7) grün, Build ok (JS ~75 KB gzip, Precache 283 KiB). 18 Handy-Screenshots aller Bildschirme geprüft (`tests/e2e/screenshots.spec.ts`).

@@ -46,6 +46,35 @@ export function classifyStatus(status: number): QueryOutcome {
   return 'error';
 }
 
+export interface QueryResult {
+  outcome: QueryOutcome;
+  /** Short German reason for the parents' area (empty when ok). */
+  reason: string;
+  data?: unknown;
+}
+
+/**
+ * Reads an Overpass answer. Some servers answer errors with HTTP 200 and an HTML page,
+ * and a query that runs out of time or memory returns HTTP 200 JSON with a "remark" and
+ * incomplete elements: both count as errors, so incomplete data is never cached for 7 days.
+ */
+export function readResponse(status: number, body: string): QueryResult {
+  const outcome = classifyStatus(status);
+  if (outcome === 'rate-limited') return { outcome, reason: 'Server überlastet (HTTP 429)' };
+  if (outcome === 'error') return { outcome, reason: `Server-Fehler (HTTP ${status})` };
+  let data: { elements?: unknown; remark?: unknown };
+  try {
+    data = JSON.parse(body) as typeof data;
+  } catch {
+    return { outcome: 'error', reason: 'Server-Fehler (keine Kartendaten)' };
+  }
+  if (!data || typeof data !== 'object' || !Array.isArray(data.elements))
+    return { outcome: 'error', reason: 'Server-Fehler (keine Kartendaten)' };
+  if (typeof data.remark === 'string' && /error/i.test(data.remark))
+    return { outcome: 'error', reason: /timed out|timeout/i.test(data.remark) ? 'Server-Zeitlimit' : 'Server-Fehler (unvollständig)' };
+  return { outcome: 'ok', reason: '', data };
+}
+
 export function isFresh(fetchedAt: number, now: number): boolean {
   return now - fetchedAt < CACHE_MS;
 }

@@ -67,7 +67,13 @@ function confirmReset(root: HTMLElement, onYes: () => void): void {
 }
 
 /** Parents' settings: E2 monster switch, K5 test mode, E3 sound and speech, E4 backup. */
-export function showSettings(root: HTMLElement, save: SaveManager, appVersion: string, onReplaced: () => void): void {
+export function showSettings(
+  root: HTMLElement,
+  save: SaveManager,
+  appVersion: string,
+  onReplaced: () => void,
+  mapInfo = '',
+): void {
   const s = save.state.settings;
 
   // E2: visible, OFF, locked until version 2.
@@ -144,6 +150,7 @@ export function showSettings(root: HTMLElement, save: SaveManager, appVersion: s
     h('div', { class: 'action-row' }, resetBtn),
     file,
     status,
+    mapInfo ? h('p', { class: 'settings-info map-info', 'data-testid': 'map-info' }, mapInfo) : null,
     h(
       'p',
       { class: 'settings-info' },
