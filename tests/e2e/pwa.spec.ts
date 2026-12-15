@@ -13,10 +13,10 @@ test('PWA: Manifest mit Hochformat und Icons ist eingebunden', async ({ page, re
   expect(manifest.icons.length).toBeGreaterThanOrEqual(2);
 });
 
-test('Keine externen Anfragen außer Kartenkacheln', async ({ page }) => {
-  const blocked = await isolateNetwork(page);
+test('Keine externen Anfragen außer Kartenkacheln und OpenStreetMap-Daten', async ({ page }) => {
+  const log = await isolateNetwork(page);
   await page.goto('./');
   await page.getByRole('button', { name: 'Spielen' }).click();
   await page.waitForTimeout(1500);
-  expect(blocked).toEqual([]);
+  expect(log.blocked).toEqual([]);
 });

@@ -1,7 +1,7 @@
 import { mulberry32, hashString, type Rng } from './random';
 import { cellKey, pointInResourceCell, type Cell } from './grid';
 import type { LatLng } from './geo';
-import { classify, nearRoad, RARE_TABLE, TERRAIN_TABLE, type GeoData, type TerrainKind } from './terrain';
+import { CELL_CHANCE, classify, nearRoad, RARE_TABLE, TERRAIN_TABLE, type GeoData, type TerrainKind } from './terrain';
 import type { ItemId } from './items';
 
 /** R6: a mined spot comes back after 30 minutes. */
@@ -58,6 +58,7 @@ export function cellRng(cell: Cell, day: string): Rng {
  * R1–R3, R7: the resource of a cell on a given day.
  * - geo === null: area not loaded yet. Then nothing appears, unless `fallback` is set
  *   (test mode without network) – fallback uses the "Alles andere" table.
+ * - About 60 % of the cells carry a resource (terrain.json, cellChance), so the map is not crowded.
  * - The position inside the cell comes from cell + day (R2).
  * - Positions closer than 8 m to a road are skipped (R3); if all tries fail the cell stays empty.
  */
@@ -69,6 +70,8 @@ export function rollResource(cell: Cell, day: string, geo: GeoData | null, fallb
   for (let i = 0; i < POSITION_TRIES; i++) candidates.push(pointInResourceCell(cell, 0.15 + 0.7 * rng(), 0.15 + 0.7 * rng()));
   const rareRoll = rng();
   const tableRoll = rng();
+  const chanceRoll = rng();
+  if (chanceRoll * 100 >= CELL_CHANCE) return null;
 
   const pos = geo ? candidates.find((c) => !nearRoad(geo, c)) : candidates[0];
   if (!pos) return null;

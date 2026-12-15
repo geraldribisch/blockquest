@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { distanceM } from '../../src/game/geo';
 import {
-  areaBounds, areaOf, areasNear, buildCellCenter, buildCellOf, cellKey, parseCellKey,
+  areaBounds, areaOf, areasBounds, areasNear, groupAreas, buildCellCenter, buildCellOf, cellKey, parseCellKey,
   pointInResourceCell, resourceCellBounds, resourceCellOf, resourceCellsIn,
 } from '../../src/game/grid';
 
@@ -63,5 +63,23 @@ describe('grids (R2, B1)', () => {
     const b = resourceCellBounds(c);
     expect(resourceCellsIn(b).length).toBeGreaterThanOrEqual(1);
     expect(resourceCellsIn(b)).toContainEqual(c);
+  });
+});
+
+describe('N6 grouping of areas', () => {
+  it('combines the first area with queued neighbours in a 2×2 block', () => {
+    const a = { x: 10, y: 10 };
+    expect(groupAreas(a, [])).toEqual([a]);
+    const g = groupAreas(a, [{ x: 11, y: 10 }, { x: 10, y: 11 }, { x: 11, y: 11 }, { x: 9, y: 10 }]);
+    expect(g).toHaveLength(4);
+    expect(g).toContainEqual({ x: 11, y: 11 });
+    expect(g).not.toContainEqual({ x: 9, y: 10 });
+    expect(groupAreas(a, [{ x: 13, y: 10 }])).toEqual([a]);
+  });
+
+  it('areasBounds covers all areas', () => {
+    const b = areasBounds([{ x: 10, y: 10 }, { x: 11, y: 11 }]);
+    expect(b.south).toBe(areaBounds({ x: 10, y: 10 }).south);
+    expect(b.north).toBe(areaBounds({ x: 11, y: 11 }).north);
   });
 });

@@ -11,6 +11,8 @@
     "construction": { "name": "Baustelle",                    "resources": { "gravel": 50, "iron": 30, "stone": 20 } },
     "other":        { "name": "Alles andere",                 "resources": { "dirt": 50, "stone": 50 } }
   },
+  "_cellChance": "Share of 30 m cells (percent) that carry a resource. Lower = less crowded map.",
+  "cellChance": 60,
   "_rare": "R7: about 3 % rare finds everywhere; diamond only 0.5 %.",
   "rare": { "diamond": 0.5, "iron": 1.25, "coal": 1.25 },
   "distances": {

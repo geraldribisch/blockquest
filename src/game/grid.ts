@@ -116,3 +116,29 @@ export function areasNear(p: LatLng, marginM: number): Cell[] {
   }
   return out;
 }
+
+/** Bounds covering several areas (for one combined query). */
+export function areasBounds(areas: Cell[]): { south: number; west: number; north: number; east: number } {
+  const bs = areas.map(areaBounds);
+  return {
+    south: Math.min(...bs.map((b) => b.south)),
+    west: Math.min(...bs.map((b) => b.west)),
+    north: Math.max(...bs.map((b) => b.north)),
+    east: Math.max(...bs.map((b) => b.east)),
+  };
+}
+
+/**
+ * N6: the first area plus queued neighbours that fit into a 2 × 2 block with it.
+ * They are fetched in one query, so the start needs one request instead of up to four.
+ */
+export function groupAreas(first: Cell, queued: Cell[]): Cell[] {
+  const group = [first];
+  for (const dx of [-1, 1]) {
+    for (const dy of [-1, 1]) {
+      const block = queued.filter((q) => (q.x === first.x || q.x === first.x + dx) && (q.y === first.y || q.y === first.y + dy));
+      if (block.length + 1 > group.length) group.splice(1, group.length - 1, ...block);
+    }
+  }
+  return group;
+}

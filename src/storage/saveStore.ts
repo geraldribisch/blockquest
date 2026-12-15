@@ -2,8 +2,10 @@ import { createSave, migrate, SaveVersionError, type SaveState } from '../game/s
 
 /** N5: the save game lives in IndexedDB, written after every change. */
 const DB_NAME = 'blockquest';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE = 'save';
+/** N6: Overpass results per area (cached 7 days). */
+export const AREA_STORE = 'areas';
 const KEY = 'main';
 
 function openDb(): Promise<IDBDatabase> {
@@ -12,6 +14,7 @@ function openDb(): Promise<IDBDatabase> {
     req.onupgradeneeded = () => {
       const db = req.result;
       if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+      if (!db.objectStoreNames.contains(AREA_STORE)) db.createObjectStore(AREA_STORE);
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -19,7 +22,7 @@ function openDb(): Promise<IDBDatabase> {
 }
 
 let dbPromise: Promise<IDBDatabase> | null = null;
-const db = (): Promise<IDBDatabase> => (dbPromise ??= openDb());
+export const db = (): Promise<IDBDatabase> => (dbPromise ??= openDb());
 
 export async function loadSave(): Promise<SaveState> {
   const now = Date.now();
@@ -71,6 +74,12 @@ export class SaveManager {
     public state: SaveState,
     private readonly readOnly = false,
   ) {}
+
+  /** E4: replaces the whole save (import / reset). */
+  replace(next: SaveState): void {
+    this.state = next;
+    this.update(() => undefined);
+  }
 
   update(mutate: (s: SaveState) => void): void {
     mutate(this.state);

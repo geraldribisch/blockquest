@@ -348,3 +348,4 @@ export function clipGeo(geo: GeoData, b: { south: number; west: number; north: n
 export const TERRAIN_TABLE: Readonly<Record<TerrainKind, { name: string; resources: Record<string, number> }>> =
   terrainConfig.terrain;
 export const RARE_TABLE: Readonly<Record<string, number>> = terrainConfig.rare;
+export const CELL_CHANCE: number = terrainConfig.cellChance;

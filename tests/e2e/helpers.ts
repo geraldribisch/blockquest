@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
 /** Augarten, Vienna – the default test location. */
@@ -54,24 +55,50 @@ function fakeTile(): Buffer {
 
 const TILE = fakeTile();
 
-/** Tests never call network services: tiles are faked, every other external request is blocked. */
-export async function isolateNetwork(page: Page): Promise<string[]> {
-  const blocked: string[] = [];
+/** Self-made Overpass answer for the Augarten area (tests/fixtures). */
+export const FIXTURE = readFileSync(new URL('../fixtures/augarten.json', import.meta.url), 'utf8');
+
+export const OVERPASS_HOSTS = ['overpass-api.de', 'overpass.private.coffee'];
+
+export interface NetLog {
+  blocked: string[];
+  overpass: { host: string; time: number; body: string }[];
+}
+
+/**
+ * Tests never call network services: tiles are faked, Overpass answers come from the fixture
+ * (or from `overpass` if given, e.g. to simulate HTTP 429), every other external request is blocked.
+ */
+export async function isolateNetwork(
+  page: Page,
+  overpass: (n: number) => { status: number; body?: string } = () => ({ status: 200, body: FIXTURE }),
+): Promise<NetLog> {
+  const log: NetLog = { blocked: [], overpass: [] };
   await page.route('**/*', (route) => {
     const url = new URL(route.request().url());
     if (url.hostname === 'localhost' || url.protocol === 'data:') return route.continue();
     if (url.hostname === 'tile.openstreetmap.org') {
       return route.fulfill({ status: 200, contentType: 'image/png', body: TILE, headers: { 'Access-Control-Allow-Origin': '*' } });
     }
-    blocked.push(url.href);
+    if (OVERPASS_HOSTS.includes(url.hostname)) {
+      log.overpass.push({ host: url.hostname, time: Date.now(), body: route.request().postData() ?? '' });
+      const r = overpass(log.overpass.length);
+      return route.fulfill({
+        status: r.status,
+        contentType: 'application/json',
+        body: r.body ?? '{}',
+        headers: { 'Access-Control-Allow-Origin': '*' },
+      });
+    }
+    log.blocked.push(url.href);
     return route.abort();
   });
-  return blocked;
+  return log;
 }
 
 /** Opens the app and taps the play button. */
-export async function startGame(page: Page): Promise<void> {
-  await isolateNetwork(page);
+export async function startGame(page: Page, log?: Promise<NetLog>): Promise<void> {
+  await (log ?? isolateNetwork(page));
   await page.goto('./');
   await page.getByRole('button', { name: 'Spielen' }).click();
   await expect(page.getByTestId('map')).toBeVisible();
