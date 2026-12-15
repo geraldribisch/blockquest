@@ -103,7 +103,7 @@ export class App {
     const mapEl = h('div', { id: 'map', 'data-testid': 'map' });
     const gear = iconButton(ICON_GEAR, 'Elternbereich', 'btn-parents');
     gear.addEventListener('click', () =>
-      showParentGate(this.root, () => showSettings(this.root, this.save, this.appVersion, () => this.onSaveReplaced())),
+      showParentGate(this.root, () => showSettings(this.root, this.save, this.appVersion, () => this.onSaveReplaced(), this.mapInfo())),
     );
     this.bookBtn.addEventListener('click', () => this.openRecipes());
     this.buildBtn.addEventListener('click', () => this.toggleBuild());
@@ -251,16 +251,28 @@ export class App {
     this.renderAreaStatus();
   }
 
+  /** One line about the map data for the parents' area (helps to find problems outdoors). */
+  private mapInfo(): string {
+    const r = this.loader.report;
+    const time = (t: number) => new Date(t).toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' });
+    const parts: string[] = [];
+    if (r.lastOkAt) parts.push(`zuletzt geladen ${time(r.lastOkAt)}`);
+    if (r.lastProblem && (!r.lastOkAt || r.lastProblem.at > r.lastOkAt))
+      parts.push(`Problem ${time(r.lastProblem.at)}: ${r.lastProblem.reason} (${r.lastProblem.host})`);
+    const own = this.loader.status(cellKey(areaOf(this.position)));
+    if (!parts.length) parts.push(own === 'ready' ? 'aus dem Speicher' : 'noch nicht geladen');
+    if (own === 'failed') parts.push('Ersatz-Rohstoffe aktiv');
+    return `Kartendaten: ${parts.join(' · ')}`;
+  }
+
   private renderAreaStatus(): void {
     const own = cellKey(areaOf(this.position));
     const st = this.loader.status(own);
-    const fallback = st === 'failed' && this.mode === 'test';
-    this.areaChip.hidden = st === 'ready' || fallback;
+    this.areaChip.hidden = st === 'ready';
     this.areaChip.dataset.state = st;
-    this.areaChip.replaceChildren(
-      icon(ICON_CLOUD, 28, st === 'loading' ? 'pulse' : ''),
-      h('span', {}, st === 'loading' ? 'Lade Gegend …' : 'Kein Netz'),
-    );
+    // 'failed': the game goes on with standard resources; the text is for the parents.
+    const text = st === 'loading' ? 'Lade Gegend …' : navigator.onLine ? 'Ohne Kartendaten' : 'Kein Netz';
+    this.areaChip.replaceChildren(icon(ICON_CLOUD, 28, st === 'loading' ? 'pulse' : ''), h('span', {}, text));
   }
 
   private currentResources(): Resource[] {
@@ -273,8 +285,9 @@ export class App {
       if (isDepleted(depleted, key, now)) continue;
       const ak = cellKey(areaOfCell(cell));
       const geo = this.loader.get(ak);
-      // Test mode without network: fallback table, so the game can be tried out on the sofa.
-      const fallback = this.mode === 'test' && !geo && this.loader.status(ak) === 'failed';
+      // Map data could not be loaded (server down, no network): standard resources instead,
+      // so the game stays playable (risk table: "Standard-Rohstoffe als Rückfall").
+      const fallback = !geo && this.loader.status(ak) === 'failed';
       const r = rollResource(cell, day, geo, fallback);
       if (r) out.push(r);
     }

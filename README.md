@@ -46,6 +46,12 @@ Rohstoffe erscheinen neu: jeden Tag an anderen Stellen, abgebaute Blöcke nach 3
 - **Laden**: so eine Datei wieder einlesen (ersetzt den aktuellen Spielstand).
 - **Neu beginnen**: löscht alles, erst nach einer zweiten Bestätigung.
 
+### Wenn oben „Ohne Kartendaten“ steht
+Der Kartendienst (Overpass) hat nicht geantwortet. Gespielt wird trotzdem – mit Ersatz-Rohstoffen
+(Erde, Stein, Holz …), bis die echten Daten da sind (neuer Versuch alle 30–60 s).
+**Achtung:** Ohne Kartendaten kennt die App die Straßen nicht – Ersatz-Blöcke können auch auf der
+Fahrbahn liegen. Im Elternbereich steht unten, wann die Daten zuletzt geladen wurden oder was schiefging.
+
 ### Akku und Daten
 - GPS wird höchstens einmal pro Sekunde abgefragt und abgeschaltet, sobald die App im Hintergrund ist
   oder der Bildschirm aus ist. Unter 20 % Akku erscheint ein Batterie-Symbol.

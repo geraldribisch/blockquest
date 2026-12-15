@@ -57,7 +57,7 @@ export function cellRng(cell: Cell, day: string): Rng {
 /**
  * R1–R3, R7: the resource of a cell on a given day.
  * - geo === null: area not loaded yet. Then nothing appears, unless `fallback` is set
- *   (test mode without network) – fallback uses the "Alles andere" table.
+ *   (map data could not be loaded) – fallback uses the "Alles andere" table.
  * - About 60 % of the cells carry a resource (terrain.json, cellChance), so the map is not crowded.
  * - The position inside the cell comes from cell + day (R2).
  * - Positions closer than 8 m to a road are skipped (R3); if all tries fail the cell stays empty.
