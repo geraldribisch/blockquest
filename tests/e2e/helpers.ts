@@ -139,3 +139,77 @@ export async function openSettings(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Bestätigen' }).click();
   await expect(page.getByTestId('settings')).toBeVisible();
 }
+
+/** Writes a save game into IndexedDB before the app starts (e.g. a full backpack). */
+export async function seedSave(page: Page, save: unknown): Promise<void> {
+  await page.evaluate(async (s) => {
+    await new Promise<void>((resolve, reject) => {
+      const req = indexedDB.open('blockquest', 2);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('save')) db.createObjectStore('save');
+        if (!db.objectStoreNames.contains('areas')) db.createObjectStore('areas');
+      };
+      req.onsuccess = () => {
+        const tx = req.result.transaction('save', 'readwrite');
+        tx.objectStore('save').put(s, 'main');
+        tx.oncomplete = () => {
+          req.result.close();
+          resolve();
+        };
+        tx.onerror = () => reject(tx.error);
+      };
+      req.onerror = () => reject(req.error);
+    });
+  }, save);
+}
+
+/** Reads the stored save game. */
+export async function readSave(page: Page): Promise<any> {
+  return page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const req = indexedDB.open('blockquest');
+        req.onsuccess = () => {
+          const get = req.result.transaction('save', 'readonly').objectStore('save').get('main');
+          get.onsuccess = () => {
+            req.result.close();
+            resolve(get.result);
+          };
+          get.onerror = () => reject(get.error);
+        };
+        req.onerror = () => reject(req.error);
+      }),
+  );
+}
+
+/** A resource marker on the map by its cell key. */
+export const marker = (page: Page, key: string) => page.locator(`.resource-marker[data-key="${key}"]`);
+
+/** Taps the mining target until the block breaks. */
+export async function mine(page: Page): Promise<void> {
+  const target = page.getByTestId('mine-target');
+  await expect(target).toBeVisible();
+  const total = Number(await target.getAttribute('data-total'));
+  const done = Number(await target.getAttribute('data-taps'));
+  for (let i = done; i < total; i++) await target.click();
+  await expect(page.getByTestId('mining')).toHaveCount(0);
+}
+
+/** Records spoken texts (speech synthesis is replaced by a recorder). */
+export async function recordSpeech(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __spoken: string[] };
+    w.__spoken = [];
+    const fake = {
+      speak: (u: SpeechSynthesisUtterance) => w.__spoken.push(u.text),
+      cancel: () => undefined,
+      getVoices: () => [],
+    };
+    Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true });
+  });
+}
+
+export async function spoken(page: Page): Promise<string[]> {
+  return page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken);
+}

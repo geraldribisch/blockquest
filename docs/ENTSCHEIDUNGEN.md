@@ -21,3 +21,21 @@ Entscheidungen bei Unklarheiten im Pflichtenheft (laut CLAUDE.md: einfachste Lö
 | 13 | Wake Lock im Test (K4) | Der E2E-Test ersetzt `navigator.wakeLock` durch eine Attrappe und prüft, dass die App sie anfordert. | Headless-Chrome gewährt keinen echten Wake Lock. |
 | 14 | App-Icons | Werden mit `npm run icons` aus der Pixel-Figur erzeugt und liegen in `public/icons/`. | Keine fremden Grafiken. |
 | 15 | Veröffentlichung | Workflow `deploy.yml` testet bei jedem Push und Pull Request; veröffentlicht wird nur von `main`. | Fehler fallen schon im Pull Request auf (N7). |
+
+## Etappe 2
+
+| # | Thema | Entscheidung | Begründung |
+| --- | --- | --- | --- |
+| 16 | Raster (R2) | Feste Gradraster mit Bezugsbreite 48,2° (Wien): Rohstoffzellen 30 m, Bauzellen 3 m (10 × 10 pro Rohstoffzelle), Gebiete 16 × 16 Zellen ≈ 480 m. Außerhalb Wiens sind Zellen leicht rechteckig. | Gleiche Stelle → immer gleiche Zelle; einfach und überall lauffähig. |
+| 17 | Belegung (R2) | Ca. 60 % der 30-m-Zellen tragen einen Block (`cellChance` in `src/config/terrain.json`). Lage in der Zelle und Block werden aus Zelle + Kalendertag (Gerätezeit) gewürfelt. | Bei 100 % war die Karte überladen; Z1 bleibt locker erfüllt. |
+| 18 | Gelände (R1) | Reihenfolge: in Gebäude → Spielplatz → Wald/Einzelbaum (8 m) → Park/Wiese/Garten → Weingarten/Acker → Baustelle → Ufer (20 m) → Gebäudekante (15 m) → Gehweg (4 m)/Platz → Rest. Multipolygone werden mit der Gerade-Ungerade-Regel geprüft (Löcher funktionieren). | Im Park Park-Rohstoffe, an Häuserzeilen Stein (Abnahme-Checkliste). |
+| 19 | Fahrbahn (R3) | Gemessen wird ab dem Fahrbahnrand: Abstand zur Mittellinie ≥ 8 m + halbe Breite (aus `width`/`lanes`, sonst je Straßenklasse 2–7,5 m). Pro Zelle werden 3 Lagen probiert, sonst bleibt sie leer. Straßen im Tunnel zählen nicht. Zusätzlich werden Bahn- und Straßenbahngleise wie Straßen behandelt. Ohne geladene Kartendaten erscheinen keine Rohstoffe (Ausnahme: Testmodus ohne Netz → Tabelle „Alles andere“). | Sicherheit geht vor; das Pflichtenheft verlangt „kein Rohstoff näher als 8 m an einer Straße“. |
+| 20 | Reichweite (R4) | 35 m Luftlinie zur Figur; zu weit → Block wackelt, Hinweis mit Fußspuren, wird vorgelesen. | Pflichtenheft. |
+| 21 | Abbau (R5, C3) | Tipps je Block in `items.json` (Erde 3, Stein 8 …). Werkzeug wird automatisch gewählt (bestes passendes im Rucksack); Faktor je Stufe Holz 0,375 / Stein 0,3 / Eisen 0,2 / Diamant 0,12, aufgerundet → Stein mit Holzspitzhacke 3. Schließen des Minispiels behält den Fortschritt. | Ein 6-Jähriger muss kein Werkzeug auswählen; kein Zeitdruck (U3). |
+| 22 | Seltene Funde (R7) | Eigener Wurf pro Zelle: Diamant 0,5 %, Eisen 1,25 %, Kohle 1,25 % (gesamt 3 %). Goldener Rahmen + Stern auf der Karte, Strahlen-Jubel, Fanfare. | Pflichtenheft. |
+| 23 | Tempo (R8) | Luftlinie zwischen ältester und neuester Position der letzten 10 s ÷ 10 s. Gilt auch im Testmodus (Steuerkreuz gedrückt halten = zu schnell). | Robust gegen GPS-Zittern im Stehen; im Testmodus ausprobierbar. |
+| 24 | Inventar (I1, I2) | 36 Felder: 0–8 Schnellleiste, 9–35 Rucksack (27). Neue Funde landen zuerst in der Schnellleiste. Werkzeuge stapeln nicht. Verschieben: Gegenstand antippen, dann Zielfeld antippen. | Wie in Bauspielen üblich; ohne Ziehen bedienbar. |
+| 25 | Schnellleiste (I2, U2) | Zwei Reihen (5 + 4 Felder + Rucksack-Knopf), Felder 60 px. | 9 × 56 px + Abstände passen nicht in 412 px Bildschirmbreite. |
+| 26 | Voller Rucksack (I3) | Abbauen startet gar nicht erst; der Block bleibt liegen, „Rucksack voll“ wird gezeigt und vorgelesen. | „Neue Funde werden nicht verloren“. |
+| 27 | Overpass (N6) | Server overpass-api.de, Ersatz overpass.private.coffee. Höchstens 1 Abfrage je 30 s (auch über Neustarts, gespeichert in localStorage); bei 429 60 s Pause und Serverwechsel, bei anderen Fehlern 30 s und Serverwechsel. Benötigte Nachbargebiete (max. 2 × 2) werden in einer Abfrage geholt. Ergebnis wird je Gebiet kompakt in IndexedDB gespeichert, 7 Tage frisch; ältere Daten werden weiter benutzt, bis neue da sind (N4). | Pflichtenheft; beim Start sonst 30 s halbleere Karte. |
+| 28 | Große Flächen | Ways und Relationen werden mit voller Geometrie geladen. Sehr große Relationen (z. B. Wienerwald) können eine Abfrage größer machen. | Nur so ist „liegt im Park“ zuverlässig prüfbar. |

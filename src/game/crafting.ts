@@ -1,4 +1,4 @@
-import recipesConfig from '../config/recipes.json';
+import recipesConfig from '../config/recipes.json' with { type: 'json' };
 import { addItem, countItem, removeItem, type Inventory } from './inventory';
 import { isItem, type ItemId } from './items';
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import terrain from '../../src/config/terrain.json';
+import terrain from '../../src/config/terrain.json' with { type: 'json' };
 import { ITEMS, isItem, isPlaceable, isTool, itemName, maxStack } from '../../src/game/items';
 
 describe('item catalogue', () => {

@@ -122,10 +122,9 @@ export class App {
       h(
         'div',
         { class: 'hud-top' },
-        h('div', { class: 'hud-left' }, this.statusChip, this.areaChip, this.speedChip, this.batteryChip, this.testBadge),
+        h('div', { class: 'hud-left' }, this.statusChip, this.areaChip, this.speedChip, this.batteryChip, this.testBadge, this.hints.el),
         h('div', { class: 'hud-right' }, gear, this.bookBtn, this.buildBtn, this.houseBtn, this.backBtn),
       ),
-      h('div', { class: 'hud-center' }, this.hints.el),
       h('div', { class: 'hud-bottom' }, this.dpad, this.hotbar.el),
     );
     this.root.append(mapEl, hud);

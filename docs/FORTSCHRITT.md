@@ -29,20 +29,20 @@ Architektur (Details in docs/ENTSCHEIDUNGEN.md, ab Nr. 16):
 
 Reihenfolge: Etappe 2 → 3 → 4, nach jeder Gruppe build/test/e2e, commit, push.
 
-## Etappe 2 – Rohstoffe
-- [ ] R1 Rohstoffe abhängig vom Gelände
-- [ ] R2 Raster ca. 30 m, Würfeln aus Zelle und Datum
-- [ ] R3 Keine Rohstoffe auf Fahrbahnen
-- [ ] R4 Abbauen nur bis 35 m
-- [ ] R5 Abbau-Minispiel mit Rissen
-- [ ] R6 Erschöpfung 30 Minuten
-- [ ] R7 Seltene Funde
-- [ ] R8 Tempo-Sperre 10 km/h
-- [ ] I1 Rucksack 27 Felder, Stapel 64
-- [ ] I2 Schnellleiste 9 Felder
-- [ ] I3 Voller Rucksack
-- [ ] N6 Fairer Umgang mit Overpass
-- [ ] Block-Grafiken
+## Etappe 2 – Rohstoffe (abgeschlossen)
+- [x] R1 Rohstoffe abhängig vom Gelände
+- [x] R2 Raster ca. 30 m, Würfeln aus Zelle und Datum
+- [x] R3 Keine Rohstoffe auf Fahrbahnen
+- [x] R4 Abbauen nur bis 35 m
+- [x] R5 Abbau-Minispiel mit Rissen
+- [x] R6 Erschöpfung 30 Minuten
+- [x] R7 Seltene Funde
+- [x] R8 Tempo-Sperre 10 km/h
+- [x] I1 Rucksack 27 Felder, Stapel 64
+- [x] I2 Schnellleiste 9 Felder
+- [x] I3 Voller Rucksack
+- [x] N6 Fairer Umgang mit Overpass
+- [x] Block-Grafiken
 
 ## Etappe 3 – Crafting und Bauen
 - [ ] C1 Rezeptbuch mit Bildern

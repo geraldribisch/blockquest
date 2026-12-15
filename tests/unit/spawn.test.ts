@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import fixture from '../fixtures/augarten.json';
+import fixture from '../fixtures/augarten.json' with { type: 'json' };
 import { resourceCellOf, resourceCellsIn, type Cell } from '../../src/game/grid';
 import {
   dayKey, isDepleted, pickWeighted, pruneDepleted, RESPAWN_MS, rollRare, rollResource,

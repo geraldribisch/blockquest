@@ -1,4 +1,4 @@
-import itemsConfig from '../config/items.json';
+import itemsConfig from '../config/items.json' with { type: 'json' };
 
 /** Item catalogue (blocks, materials, tools) from src/config/items.json. */
 

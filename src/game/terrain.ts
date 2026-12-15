@@ -1,4 +1,4 @@
-import terrainConfig from '../config/terrain.json';
+import terrainConfig from '../config/terrain.json' with { type: 'json' };
 import type { LatLng } from './geo';
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import fixture from '../fixtures/augarten.json';
+import fixture from '../fixtures/augarten.json' with { type: 'json' };
 import { classify, clipGeo, emptyGeo, lineKindOf, nearRoad, parseOverpass, placeName, areaKindOf } from '../../src/game/terrain';
 
 const geo = parseOverpass(fixture);
