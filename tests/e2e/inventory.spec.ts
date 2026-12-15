@@ -1,0 +1,88 @@
+import { expect, test } from '@playwright/test';
+import { AUGARTEN, isolateNetwork, readSave, seedSave } from './helpers';
+
+const pos = { lat: AUGARTEN.latitude, lng: AUGARTEN.longitude };
+
+async function startWith(page: import('@playwright/test').Page, inventory: unknown[], extra: object = {}) {
+  await isolateNetwork(page);
+  await page.goto('./');
+  await seedSave(page, { version: 2, settings: {}, player: { position: pos }, inventory, ...extra });
+  await page.reload();
+  await page.getByRole('button', { name: 'Spielen' }).click();
+}
+
+test.describe('Inventar', () => {
+  test('I1: Rucksack mit 27 Feldern, Blockbild und Zahl, Stapel bis 64', async ({ page }) => {
+    const inv: unknown[] = Array(36).fill(null);
+    inv[9] = { id: 'dirt', count: 64 };
+    inv[10] = { id: 'dirt', count: 10 };
+    inv[11] = { id: 'wood_pickaxe', count: 1, dur: 30 };
+    await startWith(page, inv);
+    await page.getByRole('button', { name: 'Rucksack' }).click();
+    const pack = page.getByTestId('inv-backpack');
+    await expect(pack.locator('.slot')).toHaveCount(27);
+    await expect(page.getByTestId('inv-hotbar').locator('.slot')).toHaveCount(9);
+    await expect(pack.locator('.slot').nth(0)).toHaveAttribute('data-item', 'dirt');
+    await expect(pack.locator('.slot').nth(0).locator('.slot-count')).toHaveText('64');
+    await expect(pack.locator('.slot').nth(1).locator('.slot-count')).toHaveText('10');
+    await expect(pack.locator('.slot').nth(2).locator('.slot-dur')).toBeVisible();
+    await expect(pack.locator('.slot').nth(0).locator('img')).toBeVisible();
+  });
+
+  test('I1/I2: Gegenstand in die Schnellleiste legen, Feld auswählen, bleibt gespeichert', async ({ page }) => {
+    const inv: unknown[] = Array(36).fill(null);
+    inv[12] = { id: 'planks', count: 5 };
+    await startWith(page, inv);
+    await page.getByRole('button', { name: 'Rucksack' }).click();
+    await page.getByTestId('inv-backpack').locator('.slot').nth(3).click();
+    await expect(page.getByTestId('inv-backpack').locator('.slot').nth(3)).toHaveClass(/picked/);
+    await page.getByTestId('inv-hotbar').locator('.slot').nth(2).click();
+    await page.getByTestId('inventory').getByRole('button', { name: 'Schließen' }).click();
+
+    const hotbar = page.getByTestId('hotbar');
+    await expect(hotbar.locator('.slot')).toHaveCount(9);
+    await expect(hotbar.locator('.slot').nth(2)).toHaveAttribute('data-item', 'planks');
+    await hotbar.locator('.slot').nth(2).click();
+    await expect(hotbar.locator('.slot').nth(2)).toHaveClass(/selected/);
+    await expect(hotbar.locator('.slot').nth(0)).not.toHaveClass(/selected/);
+    await page.waitForTimeout(300);
+    const s = await readSave(page);
+    expect(s.selected).toBe(2);
+    expect(s.inventory[2]).toEqual({ id: 'planks', count: 5 });
+  });
+});
+
+test.describe('N6 OpenStreetMap-Daten', () => {
+  test('eine Abfrage beim Start, danach aus dem Zwischenspeicher', async ({ page }) => {
+    const log = await isolateNetwork(page);
+    await page.goto('./');
+    await page.getByRole('button', { name: 'Spielen' }).click();
+    await expect(page.locator('.resource-marker').first()).toBeVisible();
+    await page.waitForTimeout(2000);
+    expect(log.overpass).toHaveLength(1);
+    expect(log.overpass[0].body).toContain('out%3Ajson'); // form-encoded Overpass QL
+    await page.reload();
+    await page.getByRole('button', { name: 'Spielen' }).click();
+    await expect(page.locator('.resource-marker').first()).toBeVisible();
+    await page.waitForTimeout(1500);
+    expect(log.overpass).toHaveLength(1); // served from IndexedDB (cached 7 days)
+  });
+
+  test('bei 429: mindestens 60 s Pause, dann Ersatz-Server', async ({ page }) => {
+    const log = await isolateNetwork(page, () => ({ status: 429 }));
+    await page.goto('./');
+    const t0 = Date.now();
+    await page.getByRole('button', { name: 'Spielen' }).click();
+    await expect.poll(() => log.overpass.length).toBe(1);
+    expect(log.overpass[0].host).toBe('overpass-api.de');
+    await expect(page.getByTestId('area-status')).toBeVisible();
+    const policy = await page.evaluate(() => JSON.parse(localStorage.getItem('blockquest.overpassPolicy')!));
+    expect(policy.server).toBe(1);
+    expect(policy.nextAllowedAt - t0).toBeGreaterThanOrEqual(59_000);
+    // a restart does not bypass the pause
+    await page.reload();
+    await page.getByRole('button', { name: 'Spielen' }).click();
+    await page.waitForTimeout(2500);
+    expect(log.overpass).toHaveLength(1);
+  });
+});

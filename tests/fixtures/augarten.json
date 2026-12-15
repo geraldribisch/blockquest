@@ -1,0 +1,1097 @@
+{
+ "version": 0.6,
+ "generator": "BlockQuest test fixture (hand-made, simplified Augarten area)",
+ "osm3s": {
+  "copyright": "Self-made test data in Overpass format for BlockQuest tests."
+ },
+ "elements": [
+  {
+   "type": "way",
+   "id": 1001,
+   "tags": {
+    "leisure": "park",
+    "name": "Augarten"
+   },
+   "geometry": [
+    {
+     "lat": 48.222,
+     "lon": 16.369
+    },
+    {
+     "lat": 48.222,
+     "lon": 16.379
+    },
+    {
+     "lat": 48.23,
+     "lon": 16.379
+    },
+    {
+     "lat": 48.2305,
+     "lon": 16.374
+    },
+    {
+     "lat": 48.23,
+     "lon": 16.369
+    },
+    {
+     "lat": 48.222,
+     "lon": 16.369
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1002,
+   "tags": {
+    "highway": "secondary",
+    "name": "Obere Augartenstraße",
+    "lanes": "2"
+   },
+   "geometry": [
+    {
+     "lat": 48.2205,
+     "lon": 16.368
+    },
+    {
+     "lat": 48.226,
+     "lon": 16.368
+    },
+    {
+     "lat": 48.2315,
+     "lon": 16.368
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1003,
+   "tags": {
+    "highway": "tertiary",
+    "name": "Untere Augartenstraße"
+   },
+   "geometry": [
+    {
+     "lat": 48.2211,
+     "lon": 16.364
+    },
+    {
+     "lat": 48.2211,
+     "lon": 16.372
+    },
+    {
+     "lat": 48.2211,
+     "lon": 16.383
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1004,
+   "tags": {
+    "highway": "residential",
+    "name": "Castellezgasse"
+   },
+   "geometry": [
+    {
+     "lat": 48.2205,
+     "lon": 16.38
+    },
+    {
+     "lat": 48.226,
+     "lon": 16.38
+    },
+    {
+     "lat": 48.2315,
+     "lon": 16.38
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1005,
+   "tags": {
+    "highway": "residential",
+    "name": "Wasnergasse"
+   },
+   "geometry": [
+    {
+     "lat": 48.2312,
+     "lon": 16.364
+    },
+    {
+     "lat": 48.2312,
+     "lon": 16.383
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1006,
+   "tags": {
+    "railway": "tram"
+   },
+   "geometry": [
+    {
+     "lat": 48.2205,
+     "lon": 16.36805
+    },
+    {
+     "lat": 48.2315,
+     "lon": 16.36805
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1007,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2215,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2215,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2223,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2223,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2215,
+     "lon": 16.3669
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1008,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2215,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2215,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2223,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2223,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2215,
+     "lon": 16.38015
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1009,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2224,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2224,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2232,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2232,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2224,
+     "lon": 16.3669
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1010,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2224,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2224,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2232,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2232,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2224,
+     "lon": 16.38015
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1011,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2233,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2233,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2241,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2241,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2233,
+     "lon": 16.3669
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1012,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2233,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2233,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2241,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2241,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2233,
+     "lon": 16.38015
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1013,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2242,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2242,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.225,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.225,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2242,
+     "lon": 16.3669
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1014,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2242,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2242,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.225,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.225,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2242,
+     "lon": 16.38015
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1015,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2251,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2251,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2259,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2259,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2251,
+     "lon": 16.3669
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1016,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2251,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2251,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2259,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2259,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2251,
+     "lon": 16.38015
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1017,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.226,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.226,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2268,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2268,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.226,
+     "lon": 16.3669
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1018,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.226,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.226,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2268,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2268,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.226,
+     "lon": 16.38015
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1019,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2269,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2269,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2277,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2277,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2269,
+     "lon": 16.3669
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1020,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2269,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2269,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2277,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2277,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2269,
+     "lon": 16.38015
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1021,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2278,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2278,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2286,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2286,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2278,
+     "lon": 16.3669
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1022,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2278,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2278,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2286,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2286,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2278,
+     "lon": 16.38015
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1023,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2287,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2287,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2295,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2295,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2287,
+     "lon": 16.3669
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1024,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2287,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2287,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2295,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2295,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2287,
+     "lon": 16.38015
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1025,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2296,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2296,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2304,
+     "lon": 16.36785
+    },
+    {
+     "lat": 48.2304,
+     "lon": 16.3669
+    },
+    {
+     "lat": 48.2296,
+     "lon": 16.3669
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1026,
+   "tags": {
+    "building": "apartments"
+   },
+   "geometry": [
+    {
+     "lat": 48.2296,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2296,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2304,
+     "lon": 16.3811
+    },
+    {
+     "lat": 48.2304,
+     "lon": 16.38015
+    },
+    {
+     "lat": 48.2296,
+     "lon": 16.38015
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1027,
+   "tags": {
+    "building": "yes",
+    "name": "Augartenpalais"
+   },
+   "geometry": [
+    {
+     "lat": 48.2225,
+     "lon": 16.372
+    },
+    {
+     "lat": 48.2225,
+     "lon": 16.3735
+    },
+    {
+     "lat": 48.2232,
+     "lon": 16.3735
+    },
+    {
+     "lat": 48.2232,
+     "lon": 16.372
+    },
+    {
+     "lat": 48.2225,
+     "lon": 16.372
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1028,
+   "tags": {
+    "highway": "footway",
+    "name": "Hauptallee"
+   },
+   "geometry": [
+    {
+     "lat": 48.2225,
+     "lon": 16.37
+    },
+    {
+     "lat": 48.2262,
+     "lon": 16.374
+    },
+    {
+     "lat": 48.2295,
+     "lon": 16.378
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1029,
+   "tags": {
+    "highway": "footway"
+   },
+   "geometry": [
+    {
+     "lat": 48.2262,
+     "lon": 16.37
+    },
+    {
+     "lat": 48.2262,
+     "lon": 16.3785
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1030,
+   "tags": {
+    "highway": "footway"
+   },
+   "geometry": [
+    {
+     "lat": 48.2225,
+     "lon": 16.3755
+    },
+    {
+     "lat": 48.2298,
+     "lon": 16.3755
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1031,
+   "tags": {
+    "highway": "footway",
+    "footway": "sidewalk"
+   },
+   "geometry": [
+    {
+     "lat": 48.221,
+     "lon": 16.36792
+    },
+    {
+     "lat": 48.231,
+     "lon": 16.36792
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1032,
+   "tags": {
+    "leisure": "playground",
+    "name": "Spielplatz Augarten"
+   },
+   "geometry": [
+    {
+     "lat": 48.2274,
+     "lon": 16.3742
+    },
+    {
+     "lat": 48.2274,
+     "lon": 16.375
+    },
+    {
+     "lat": 48.2279,
+     "lon": 16.375
+    },
+    {
+     "lat": 48.2279,
+     "lon": 16.3742
+    },
+    {
+     "lat": 48.2274,
+     "lon": 16.3742
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1033,
+   "tags": {
+    "natural": "wood"
+   },
+   "geometry": [
+    {
+     "lat": 48.2285,
+     "lon": 16.37
+    },
+    {
+     "lat": 48.2285,
+     "lon": 16.3725
+    },
+    {
+     "lat": 48.2296,
+     "lon": 16.3725
+    },
+    {
+     "lat": 48.2296,
+     "lon": 16.37
+    },
+    {
+     "lat": 48.2285,
+     "lon": 16.37
+    }
+   ]
+  },
+  {
+   "type": "node",
+   "id": 1034,
+   "lat": 48.224,
+   "lon": 16.3718,
+   "tags": {
+    "natural": "tree"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1035,
+   "lat": 48.224599999999995,
+   "lon": 16.3724,
+   "tags": {
+    "natural": "tree"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1036,
+   "lat": 48.225199999999994,
+   "lon": 16.373,
+   "tags": {
+    "natural": "tree"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1037,
+   "lat": 48.2258,
+   "lon": 16.3736,
+   "tags": {
+    "natural": "tree"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1038,
+   "lat": 48.2264,
+   "lon": 16.374200000000002,
+   "tags": {
+    "natural": "tree"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1039,
+   "lat": 48.227,
+   "lon": 16.3748,
+   "tags": {
+    "natural": "tree"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1040,
+   "lat": 48.227599999999995,
+   "lon": 16.3754,
+   "tags": {
+    "natural": "tree"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1041,
+   "lat": 48.228199999999994,
+   "lon": 16.376,
+   "tags": {
+    "natural": "tree"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1042,
+   "tags": {
+    "place": "square",
+    "name": "Gaußplatz"
+   },
+   "geometry": [
+    {
+     "lat": 48.2196,
+     "lon": 16.373
+    },
+    {
+     "lat": 48.2196,
+     "lon": 16.3745
+    },
+    {
+     "lat": 48.2204,
+     "lon": 16.3745
+    },
+    {
+     "lat": 48.2204,
+     "lon": 16.373
+    },
+    {
+     "lat": 48.2196,
+     "lon": 16.373
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1043,
+   "tags": {
+    "natural": "water",
+    "water": "canal",
+    "name": "Donaukanal"
+   },
+   "geometry": [
+    {
+     "lat": 48.217,
+     "lon": 16.364
+    },
+    {
+     "lat": 48.217,
+     "lon": 16.383
+    },
+    {
+     "lat": 48.218,
+     "lon": 16.383
+    },
+    {
+     "lat": 48.218,
+     "lon": 16.364
+    },
+    {
+     "lat": 48.217,
+     "lon": 16.364
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1044,
+   "tags": {
+    "landuse": "construction"
+   },
+   "geometry": [
+    {
+     "lat": 48.2188,
+     "lon": 16.376
+    },
+    {
+     "lat": 48.2188,
+     "lon": 16.3775
+    },
+    {
+     "lat": 48.2195,
+     "lon": 16.3775
+    },
+    {
+     "lat": 48.2195,
+     "lon": 16.376
+    },
+    {
+     "lat": 48.2188,
+     "lon": 16.376
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1045,
+   "tags": {
+    "landuse": "vineyard"
+   },
+   "geometry": [
+    {
+     "lat": 48.2188,
+     "lon": 16.365
+    },
+    {
+     "lat": 48.2188,
+     "lon": 16.3665
+    },
+    {
+     "lat": 48.2195,
+     "lon": 16.3665
+    },
+    {
+     "lat": 48.2195,
+     "lon": 16.365
+    },
+    {
+     "lat": 48.2188,
+     "lon": 16.365
+    }
+   ]
+  },
+  {
+   "type": "way",
+   "id": 1046,
+   "tags": {
+    "highway": "primary",
+    "tunnel": "yes"
+   },
+   "geometry": [
+    {
+     "lat": 48.223,
+     "lon": 16.376
+    },
+    {
+     "lat": 48.229,
+     "lon": 16.376
+    }
+   ]
+  }
+ ]
+}
