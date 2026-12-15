@@ -3,19 +3,19 @@
 Checkliste aller Anforderungs-IDs laut docs/PFLICHTENHEFT.md, nach Etappen.
 `[x]` = erledigt und getestet, `[ ]` = offen.
 
-## Etappe 1 – Fundament
-- [ ] Projekt (Vite, TypeScript, Leaflet, vite-plugin-pwa, Vitest, Playwright)
-- [ ] Deploy (.github/workflows/deploy.yml für GitHub Pages)
-- [ ] K1 Karte im Pixel-Stil, Figur am GPS-Standort
-- [ ] K2 Zoom fixiert, Rücksprung zur Figur nach 3 s
-- [ ] K3 GPS-Sprungfilter und „Suche GPS …“
-- [ ] K4 Wake Lock
-- [ ] K5 Testmodus mit Steuerkreuz
-- [ ] E1 Elternbereich mit Rechenaufgabe
-- [ ] E2 Schalter „Monster“ (gesperrt, AUS, gespeichert) + MonsterSpawner-Schnittstelle + Test
-- [ ] N5 Spielstand in IndexedDB mit Versionsnummer
-- [ ] N7 Unit-Tests + E2E im Pixel-7-Format
-- [ ] Figur-Grafik (16×16)
+## Etappe 1 – Fundament (abgeschlossen)
+- [x] Projekt (Vite, TypeScript, Leaflet, vite-plugin-pwa, Vitest, Playwright)
+- [x] Deploy (.github/workflows/deploy.yml für GitHub Pages)
+- [x] K1 Karte im Pixel-Stil, Figur am GPS-Standort
+- [x] K2 Zoom fixiert, Rücksprung zur Figur nach 3 s
+- [x] K3 GPS-Sprungfilter und „Suche GPS …“
+- [x] K4 Wake Lock
+- [x] K5 Testmodus mit Steuerkreuz
+- [x] E1 Elternbereich mit Rechenaufgabe
+- [x] E2 Schalter „Monster“ (gesperrt, AUS, gespeichert) + MonsterSpawner-Schnittstelle + Test
+- [x] N5 Spielstand in IndexedDB mit Versionsnummer
+- [x] N7 Unit-Tests + E2E im Pixel-7-Format
+- [x] Figur-Grafik (16×16)
 
 ## Etappe 2 – Rohstoffe
 - [ ] R1 Rohstoffe abhängig vom Gelände
@@ -57,3 +57,9 @@ Checkliste aller Anforderungs-IDs laut docs/PFLICHTENHEFT.md, nach Etappen.
 - [ ] Vorlesen
 - [ ] Eltern-Anleitung im README
 - [ ] Fehler aus den Notizen des Vaters
+
+## Notizen
+
+- Etappe 1: 44 Unit-Tests (Vitest) und 15 E2E-Tests (Playwright, Pixel 7) grün.
+  Entscheidungen siehe docs/ENTSCHEIDUNGEN.md.
+- Offen für Etappe 2: Wie wirkt die Tempo-Sperre (R8) im Testmodus? (Steuerkreuz ist schneller als 10 km/h.)
