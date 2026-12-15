@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de-AT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#3a7d2c" />
+    <meta name="description" content="BlockQuest – GPS-Bauspiel für Spaziergänge" />
+    <link rel="icon" type="image/png" href="/blockquest/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/blockquest/icons/icon-192.png" />
+    <title>BlockQuest</title>
+  </head>
+  <body>
+    <!-- Pixel look for the map tiles: reduce colours to a few hard steps. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter id="pixel-palette" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="discrete" tableValues="0.12 0.3 0.48 0.66 0.82 0.96" />
+          <feFuncG type="discrete" tableValues="0.12 0.3 0.48 0.66 0.82 0.96" />
+          <feFuncB type="discrete" tableValues="0.12 0.3 0.48 0.66 0.82 0.96" />
+        </feComponentTransfer>
+      </filter>
+    </svg>
+    <div id="app"></div>
+    <noscript>BlockQuest braucht JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
