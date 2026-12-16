@@ -394,5 +394,9 @@ html, body {
 .settings-sub { margin: 16px 0 4px; font-size: 18px; }
 .action-row { display: flex; gap: var(--gap); margin: 8px 0; }
 .action-btn { flex: 1; gap: 8px; padding: 0 10px; font-size: 18px; text-shadow: 1px 1px 0 #3a3a3a; }
+.probe-out { margin: 6px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.probe-out:empty { display: none; }
+.probe-out li { margin: 3px 0; }
+.action-btn:disabled { opacity: 0.55; }
 .action-btn.danger { background: #a33; box-shadow: inset 4px 4px 0 #d66, inset -4px -4px 0 #611; }
 .backup-status { min-height: 20px; margin: 6px 0 0; font-weight: 700; }

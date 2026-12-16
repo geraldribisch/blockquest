@@ -1,4 +1,4 @@
-import { ICON_CROSS, ICON_DOWNLOAD, ICON_LOCK, ICON_MOUTH, ICON_RESET, ICON_SLIME, ICON_SPEAKER, ICON_UPLOAD } from '../assets/icons';
+import { ICON_CLOUD, ICON_CROSS, ICON_DOWNLOAD, ICON_LOCK, ICON_MOUTH, ICON_RESET, ICON_SLIME, ICON_SPEAKER, ICON_UPLOAD } from '../assets/icons';
 import { backupFileName, exportJson, importJson } from '../game/backup';
 import { createSave, type Settings } from '../game/saveState';
 import { MONSTERS_AVAILABLE } from '../game/monsters';
@@ -73,6 +73,7 @@ export function showSettings(
   appVersion: string,
   onReplaced: () => void,
   mapInfo = '',
+  probe: ((onLine: (line: string) => void) => Promise<void>) | null = null,
 ): void {
   const s = save.state.settings;
 
@@ -125,6 +126,40 @@ export function showSettings(
     }),
   );
 
+  // Map-service test for debugging outdoors (one request at a time, then 60 s pause).
+  const probeBtn = actionButton(ICON_CLOUD, 'Kartendienst testen', 'btn-probe');
+  const copyBtn = actionButton(ICON_DOWNLOAD, 'Ergebnis kopieren', 'btn-probe-copy');
+  copyBtn.hidden = true;
+  const probeOut = h('ol', { class: 'probe-out', 'data-testid': 'probe-out', 'aria-live': 'polite' });
+  const lines: string[] = [];
+  const addLine = (line: string) => {
+    lines.push(line);
+    probeOut.append(h('li', {}, line));
+  };
+  probeBtn.addEventListener('click', async () => {
+    if (!probe) return;
+    probeBtn.disabled = true;
+    copyBtn.hidden = true;
+    lines.length = 0;
+    probeOut.replaceChildren();
+    if (mapInfo) addLine(mapInfo);
+    try {
+      await probe(addLine);
+      addLine('Test fertig.');
+    } finally {
+      copyBtn.hidden = false;
+      window.setTimeout(() => (probeBtn.disabled = false), 60_000);
+    }
+  });
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      status.textContent = 'Ergebnis kopiert – zum Einfügen lange drücken.';
+    } catch {
+      status.textContent = 'Kopieren nicht möglich – bitte Bildschirmfoto machen.';
+    }
+  });
+
   const panel = h(
     'div',
     { class: 'panel settings-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Einstellungen' },
@@ -151,6 +186,10 @@ export function showSettings(
     file,
     status,
     mapInfo ? h('p', { class: 'settings-info map-info', 'data-testid': 'map-info' }, mapInfo) : null,
+    probe ? h('h3', { class: 'settings-sub' }, 'Kartendienst') : null,
+    probe ? h('div', { class: 'action-row' }, probeBtn) : null,
+    probe ? probeOut : null,
+    probe ? h('div', { class: 'action-row' }, copyBtn) : null,
     h(
       'p',
       { class: 'settings-info' },

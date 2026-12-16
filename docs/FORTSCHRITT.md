@@ -72,7 +72,9 @@ Reihenfolge: Etappe 2 → 3 → 4, nach jeder Gruppe build/test/e2e, commit, pus
 
 ## Fehler aus dem Feldtest des Vaters
 - [x] Unterwegs mit 4G keine Blöcke, „Kein Netz“ (Figur und GPS ok) → Entscheidung 50: Ersatz-Rohstoffe, Fehlerseiten erkannt, 60 s Wartezeit, Fehleranzeige im Elternbereich
-- [ ] Nachtest unterwegs: Elternbereich-Zeile „Kartendaten“ ablesen und melden
+- [x] Feldtest 2: weiter keine Kartendaten; Test-Links im Browser → 406 (Referer fehlt bei eingetippten Links)
+- [x] Knopf „Kartendienst testen“ im Elternbereich (Entscheidung 51)
+- [ ] Feldtest 3: unterwegs „Kartendienst testen“ und „Ergebnis kopieren“, Bericht melden
 
 ## Notizen
 
@@ -80,4 +82,4 @@ Reihenfolge: Etappe 2 → 3 → 4, nach jeder Gruppe build/test/e2e, commit, pus
   Entscheidungen siehe docs/ENTSCHEIDUNGEN.md.
 - R8 im Testmodus: entschieden (Entscheidung 23).
 - N2 (15 % Akku in 30 min) ist nur am echten Handy messbar: Anleitung im README.
-- Etappe 2–4 + Feldtest-Fix: 163 Unit-Tests und 55 E2E-Tests (Pixel 7) grün, Build ok (JS ~75 KB gzip, Precache 283 KiB). 18 Handy-Screenshots aller Bildschirme geprüft (`tests/e2e/screenshots.spec.ts`).
+- Etappe 2–4 + Feldtest-Fixes: 170 Unit-Tests und 57 E2E-Tests (Pixel 7) grün, Build ok (JS ~75 KB gzip, Precache 283 KiB). 18 Handy-Screenshots aller Bildschirme geprüft (`tests/e2e/screenshots.spec.ts`).

@@ -52,6 +52,11 @@ Der Kartendienst (Overpass) hat nicht geantwortet. Gespielt wird trotzdem – mi
 **Achtung:** Ohne Kartendaten kennt die App die Straßen nicht – Ersatz-Blöcke können auch auf der
 Fahrbahn liegen. Im Elternbereich steht unten, wann die Daten zuletzt geladen wurden oder was schiefging.
 
+**Kartendienst testen** (Elternbereich, unten): fragt jeden Kartenserver einmal klein und – wenn das klappt –
+mit der echten Gebietsabfrage an. „OK“ = funktioniert; „Antwort nicht lesbar“ = Server lehnt dieses Handy/diese
+App ab oder keine Verbindung; „HTTP 406“ = abgelehnt (Regeln/Sperre). Mit „Ergebnis kopieren“ lässt sich der
+Bericht z. B. in eine Nachricht einfügen.
+
 ### Akku und Daten
 - GPS wird höchstens einmal pro Sekunde abgefragt und abgeschaltet, sobald die App im Hintergrund ist
   oder der Bildschirm aus ist. Unter 20 % Akku erscheint ein Batterie-Symbol.

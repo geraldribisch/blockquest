@@ -26,6 +26,7 @@ import { GpsSource, type GpsError } from '../map/gps';
 import { AreaLoader } from '../map/overpass';
 import { ResourceLayer } from '../map/resourceLayer';
 import { ScreenKeeper } from '../map/wakeLock';
+import { probeHeader, runProbe } from '../map/overpassProbe';
 import type { SaveManager } from '../storage/saveStore';
 import { showChest } from './chestScreen';
 import { createDpad } from './dpad';
@@ -103,7 +104,9 @@ export class App {
     const mapEl = h('div', { id: 'map', 'data-testid': 'map' });
     const gear = iconButton(ICON_GEAR, 'Elternbereich', 'btn-parents');
     gear.addEventListener('click', () =>
-      showParentGate(this.root, () => showSettings(this.root, this.save, this.appVersion, () => this.onSaveReplaced(), this.mapInfo())),
+      showParentGate(this.root, () => showSettings(this.root, this.save, this.appVersion, () => this.onSaveReplaced(), this.mapInfo(), (onLine) =>
+          this.probeMapService(onLine),
+        )),
     );
     this.bookBtn.addEventListener('click', () => this.openRecipes());
     this.buildBtn.addEventListener('click', () => this.toggleBuild());
@@ -249,6 +252,17 @@ export class App {
   private needAreas(): void {
     this.loader.need(areasNear(this.position, AREA_PREFETCH_M));
     this.renderAreaStatus();
+  }
+
+  /** Parents' map-service test; the game's own queries wait meanwhile and 30 s after it. */
+  private async probeMapService(onLine: (line: string) => void): Promise<void> {
+    onLine(probeHeader(this.appVersion));
+    this.loader.holdOff(5 * 60_000);
+    try {
+      await runProbe(this.position, onLine);
+    } finally {
+      this.loader.holdOff(30_000, true);
+    }
   }
 
   /** One line about the map data for the parents' area (helps to find problems outdoors). */
