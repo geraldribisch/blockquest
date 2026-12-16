@@ -169,6 +169,17 @@ export class AreaLoader {
     this.pump();
   }
 
+  /** Keeps the game's own queries back (e.g. while the parents' map-service test runs). */
+  holdOff(ms: number, replace = false): void {
+    const until = Date.now() + ms;
+    if (replace || until > this.policy.nextAllowedAt) this.setPolicy({ ...this.policy, nextAllowedAt: until });
+    if (this.timer !== null) {
+      clearTimeout(this.timer);
+      this.timer = null;
+    }
+    this.pump();
+  }
+
   private markFailed(key: string): void {
     if (this.failed.has(key)) return;
     this.failed.add(key);

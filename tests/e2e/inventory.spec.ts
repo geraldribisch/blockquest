@@ -119,4 +119,42 @@ test.describe('N6 OpenStreetMap-Daten', () => {
     await expect(page.locator('.resource-marker').first()).toBeVisible();
     await expect(page.getByTestId('area-status')).toContainText('Kein Netz');
   });
+  test('Kartendienst testen: 406-Sperre und Fehlerseite werden im Elternbereich erklärt', async ({ page }) => {
+    await isolateNetwork(page, () => ({ status: 200, body: '<html><body><p>Error: runtime error: open64: 2 No such file</p></body></html>' }));
+    // like a ban the page cannot read (refusal without CORS header looks like a failed request)
+    await page.route('https://overpass-api.de/**', (route) => route.abort('failed'));
+    await page.goto('./');
+    await page.getByRole('button', { name: 'Spielen' }).click();
+    await openSettings(page);
+    await page.getByTestId('btn-probe').click();
+    const out = page.getByTestId('probe-out');
+    await expect(out).toContainText('Test fertig.');
+    await expect(out).toContainText('Seite http://localhost');
+    await expect(out).toContainText('overpass-api.de · Mini: Antwort nicht lesbar');
+    await expect(out).toContainText('overpass.private.coffee · Mini: Server-Fehler (keine Kartendaten) (HTTP 200');
+    await expect(out).toContainText('runtime error: open64');
+    await expect(out).not.toContainText('Gebiet:');
+    await expect(page.getByTestId('btn-probe')).toBeDisabled(); // fair use: no repeated tapping
+  });
+
+  test('Kartendienst testen: funktionierende Server – Mini und Gebiet OK, Ergebnis kopierbar', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const log = await isolateNetwork(page);
+    await page.goto('./');
+    await page.getByRole('button', { name: 'Spielen' }).click();
+    await expect.poll(() => log.overpass.length).toBe(1);
+    await openSettings(page);
+    await page.getByTestId('btn-probe').click();
+    const out = page.getByTestId('probe-out');
+    await expect(out).toContainText('Test fertig.');
+    await expect(out.locator('li', { hasText: 'Mini: OK (HTTP 200' })).toHaveCount(2);
+    await expect(out.locator('li', { hasText: 'Gebiet: OK (HTTP 200' })).toHaveCount(2);
+    expect(log.overpass).toHaveLength(5); // 1 game query + 2 × (mini + area), one after another
+    expect(log.overpass.slice(1).map((q) => q.host)).toEqual([
+      'overpass-api.de', 'overpass-api.de', 'overpass.private.coffee', 'overpass.private.coffee',
+    ]);
+    await page.getByTestId('btn-probe-copy').click();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied).toContain('overpass-api.de · Gebiet: OK');
+  });
 });
